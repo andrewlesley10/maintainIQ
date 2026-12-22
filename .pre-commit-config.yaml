@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff lint
+        entry: uv run --frozen ruff check
+        language: system
+        types: [python]
+      - id: format
+        name: Ruff format
+        entry: uv run --frozen ruff format --check
+        language: system
+        types: [python]
+      - id: no-pdfs
+        name: Keep manuals local
+        language: fail
+        entry: Do not commit PDFs.
+        files: '(?i)\.pdf$'
