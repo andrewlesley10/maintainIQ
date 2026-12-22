@@ -1,0 +1,42 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan repository history for secrets
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 git --redact /repo
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.8"
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check . && uv run --frozen ruff format --check .
+      - run: uv run --frozen mypy maintainiq evals
+      - run: node --check maintainiq/static/app.js
+      - run: uv run --frozen pytest -q
+      - run: docker compose config --quiet && docker compose build
+  full-evaluation:
+    if: github.event_name == 'workflow_dispatch'
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.8"
+      - run: uv sync --frozen
+      - run: uv run --frozen python -m maintainiq.build --download
+      - run: uv run --frozen python -m evals.run --windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurements
+          path: evals/results.md

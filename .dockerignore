@@ -1,0 +1,11 @@
+*
+!maintainiq/
+!maintainiq/**
+!evals/
+!evals/**
+!pyproject.toml
+!uv.lock
+**/__pycache__/
+**/*.pdf
+**/*.sqlite*
+**/*.env

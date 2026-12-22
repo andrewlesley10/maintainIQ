@@ -1,0 +1,14 @@
+services:
+  maintainiq:
+    build: .
+    ports:
+      - "127.0.0.1:${MAINTAINIQ_PORT:-8741}:8741"
+    volumes:
+      - storage:/app/.local
+      - manuals:/app/data/manuals
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  storage:
+  manuals:

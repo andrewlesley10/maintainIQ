@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MaintainIQ · Maintenance copilot</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" href="/static/mark.svg" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#home"
+        ><img src="/static/mark.svg" alt="" />Maintain<span>IQ</span></a
+      >
+      <button id="new"><i data-icon="plus"></i> New question</button>
+      <nav>
+        <a href="#home"><i data-icon="chat"></i>Copilot</a>
+        <a href="#equipment"><i data-icon="box"></i>Equipment</a>
+        <a href="#activity"><i data-icon="pulse"></i>Activity</a>
+      </nav>
+      <div class="recents">
+        <div class="kicker">Recent questions</div>
+        <div id="recents"></div>
+      </div>
+      <div class="local">
+        <i data-icon="database"></i>
+        <div>
+          <strong>Local workspace</strong><small id="status">Connecting…</small>
+        </div>
+      </div>
+    </aside>
+    <button id="shade" aria-label="Close menu"></button>
+    <div class="workspace">
+      <header>
+        <button id="menu" aria-label="Toggle menu">
+          <i data-icon="panel"></i></button
+        ><span id="crumb">Copilot</span><span class="spacer"></span
+        ><button id="info"><i data-icon="flask"></i> Demo data</button
+        ><button id="help" aria-label="Help"><i data-icon="help"></i></button>
+      </header>
+      <main id="main">
+        <section id="home">
+          <div class="hero">
+            <div class="kicker"><span></span> Maintenance copilot</div>
+            <h1>What needs attention?</h1>
+            <p>Ask about a fault, a maintenance task, or a past repair.</p>
+          </div>
+          <form id="composer">
+            <textarea
+              id="question"
+              maxlength="600"
+              aria-label="Maintenance question"
+              placeholder="Describe a symptom or enter a fault code…"
+              required
+            ></textarea>
+            <div class="row">
+              <label class="select"
+                ><i data-icon="box"></i
+                ><select aria-label="Equipment" id="asset">
+                  <option value="">Select asset</option></select
+                ><i data-icon="down"></i
+              ></label>
+              <span class="spacer"></span
+              ><button class="primary" type="submit">
+                Ask copilot <i data-icon="up"></i>
+              </button>
+            </div>
+          </form>
+          <div id="error" role="alert"></div>
+          <div id="examples">
+            <h2>Try a question</h2>
+            <div id="cards"></div>
+            <div class="sources">
+              <i data-icon="book"></i>3 equipment manuals<span></span
+              ><i data-icon="clipboard"></i>500 synthetic work orders
+            </div>
+          </div>
+        </section>
+        <div id="page" aria-live="polite"></div>
+      </main>
+    </div>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="title"></h2>
+        <span class="spacer"></span
+        ><button aria-label="Close" id="close"><i data-icon="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
